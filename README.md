@@ -1,42 +1,76 @@
-# sv
+# Gym Tracker
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A personal workout tracker built around a 3-day rotating full-body split (Day A
+lower body/core, Day B upper push, Day C upper pull). Log sets/reps/weight per
+session, track body weight over time, see which day of the rotation is next, and
+view progress charts — all mobile-friendly.
 
-## Creating a project
+Built with SvelteKit + Chart.js, data stored in [Turso](https://turso.tech)
+(hosted LibSQL/SQLite), deployed to Netlify.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Local development
 
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.16.3 create --template minimal --types ts --install npm .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+Dependencies are already installed. Local dev uses a real local SQLite file
+(`local.db`) — no Turso account needed to develop.
 
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+npm run db:setup   # creates local.db and seeds the 18 plan exercises (idempotent)
+npm run dev        # start the dev server
 ```
 
-## Building
+Visit the printed local URL (defaults to http://localhost:5173).
 
-To create a production version of your app:
+If you ever want to reset local data, delete `local.db` (and its `-shm`/`-wal`
+files) and re-run `npm run db:setup`.
+
+## Deploying to Netlify with Turso
+
+Netlify has no persistent server filesystem, so production uses a real hosted
+Turso database instead of a local file — same `@libsql/client` code path, just a
+different connection URL via environment variables.
+
+1. **Create a Turso database** (free tier is plenty for one user):
+
+   ```sh
+   npm install -g turso-cli   # or: curl -sSfL https://get.tur.so/install.sh | bash
+   turso auth login
+   turso db create gym-tracker
+   turso db show gym-tracker --url        # -> TURSO_DATABASE_URL
+   turso db tokens create gym-tracker      # -> TURSO_AUTH_TOKEN
+   ```
+
+2. **Seed the production schema** by running the setup script against Turso
+   instead of the local file:
+
+   ```sh
+   TURSO_DATABASE_URL="libsql://..." TURSO_AUTH_TOKEN="..." npm run db:setup
+   ```
+
+3. **Deploy to Netlify:**
+   - Connect this repo in the Netlify dashboard (or `netlify init` via the CLI).
+     `netlify.toml` already sets the build command (`npm run build`) and publish
+     directory (`build`) for `@sveltejs/adapter-netlify`.
+   - In Site configuration → Environment variables, add `TURSO_DATABASE_URL` and
+     `TURSO_AUTH_TOKEN` with the same values from step 1.
+   - Trigger a deploy.
+
+Copy `.env.example` to `.env` if you want your local dev environment to also
+point at the Turso database instead of `local.db` (e.g. to test against
+production-like data).
+
+## Project structure
+
+- `src/lib/server/db/` — schema, libsql client, exercise seed data
+- `src/lib/server/stats.ts` / `mutations.ts` — all DB queries and writes
+- `src/lib/rotation.ts` — Day A → B → C rotation logic (derived from last session)
+- `src/routes/` — `/` dashboard, `/log` session logging, `/history` past
+  sessions, `/progress` charts
+- `scripts/setup-db.ts` — creates tables and seeds exercises (`npm run db:setup`)
+
+## Other commands
 
 ```sh
-npm run build
+npm run build     # production build (also validates the Netlify adapter output)
+npm run preview   # preview the production build locally
+npm run check     # type-check with svelte-check
 ```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
