@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Chart from '$lib/components/Chart.svelte';
 	import { chartColors, dayColors } from '$lib/chart-theme';
+	import { DAYS } from '$lib/rotation';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -124,10 +125,13 @@
 		};
 	});
 
+	// An exercise planned on several days is listed once, under its first day.
 	const dayGroups = $derived([
-		{ day: 'A' as const, exercises: data.exercises.filter((e) => e.day_type === 'A') },
-		{ day: 'B' as const, exercises: data.exercises.filter((e) => e.day_type === 'B') },
-		{ day: 'C' as const, exercises: data.exercises.filter((e) => e.day_type === 'C') }
+		...DAYS.map((day) => ({
+			label: `Day ${day}`,
+			exercises: data.exercises.filter((e) => e.days[0] === day)
+		})),
+		{ label: 'Not in plan', exercises: data.exercises.filter((e) => e.days.length === 0) }
 	]);
 </script>
 
@@ -165,9 +169,9 @@
 	<h2>Strength Progression</h2>
 	<form method="GET" class="exercise-picker">
 		<select name="exercise" value={data.selectedExerciseId} onchange={onExerciseChange}>
-			{#each dayGroups as group (group.day)}
+			{#each dayGroups as group (group.label)}
 				{#if group.exercises.length > 0}
-					<optgroup label="Day {group.day}">
+					<optgroup label={group.label}>
 						{#each group.exercises as ex (ex.id)}
 							<option value={ex.id}>{ex.name}</option>
 						{/each}

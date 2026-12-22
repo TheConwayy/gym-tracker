@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@libsql/client';
+import { migrate } from '../src/lib/server/db/migrate.ts';
 import { exerciseSeed } from '../src/lib/server/db/exercise-seed.ts';
 
 const schemaPath = fileURLToPath(new URL('../src/lib/server/db/schema.sql', import.meta.url));
@@ -13,15 +14,16 @@ const db = createClient({
 });
 
 await db.executeMultiple(schema);
+await migrate(db);
 
 const { rows } = await db.execute('SELECT COUNT(*) AS count FROM exercises');
 const existingCount = Number(rows[0].count);
 
 if (existingCount === 0) {
 	for (const ex of exerciseSeed) {
-		await db.execute({
+		const { rows: inserted } = await db.execute({
 			sql: `INSERT INTO exercises (name, day_type, order_index, sets, rep_min, rep_max, rep_unit, form_cue, notes)
-			      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
 			args: [
 				ex.name,
 				ex.day_type,
@@ -33,6 +35,10 @@ if (existingCount === 0) {
 				ex.form_cue,
 				ex.notes
 			]
+		});
+		await db.execute({
+			sql: 'INSERT INTO plan_exercises (day_type, exercise_id, order_index) VALUES (?, ?, ?)',
+			args: [ex.day_type, inserted[0].id, ex.order_index]
 		});
 	}
 	console.log(`Seeded ${exerciseSeed.length} exercises.`);

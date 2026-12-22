@@ -3,6 +3,7 @@ import { fail } from '@sveltejs/kit';
 import {
 	countSessionsSince,
 	getBodyWeightSeries,
+	getDayLabels,
 	getLastSession,
 	getLatestBodyWeight
 } from '$lib/server/stats';
@@ -16,14 +17,16 @@ export const load: PageServerLoad = async () => {
 	const sevenDaysAgo = new Date();
 	sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
 
-	const [sessionsThisWeek, latestWeight, weightSeries] = await Promise.all([
+	const [sessionsThisWeek, latestWeight, weightSeries, dayLabels] = await Promise.all([
 		countSessionsSince(sevenDaysAgo.toISOString().slice(0, 10)),
 		getLatestBodyWeight(),
-		getBodyWeightSeries()
+		getBodyWeightSeries(),
+		getDayLabels()
 	]);
 
 	return {
 		upcoming,
+		upcomingLabel: dayLabels[upcoming],
 		lastSession,
 		sessionsThisWeek,
 		latestWeight,

@@ -1,7 +1,7 @@
 # Gym Tracker
 
-A personal workout tracker built around a 3-day rotating full-body split (Day A
-lower body/core, Day B upper push, Day C upper pull). Log sets/reps/weight per
+A personal workout tracker built around a 3-day rotating split (Day A → B → C).
+Edit what's on each day from the **Plan** page — no code changes needed. Log sets/reps/weight per
 session, track body weight over time, see which day of the rotation is next, and
 view progress charts — all mobile-friendly.
 
@@ -62,9 +62,11 @@ production-like data).
 
 - `src/lib/server/db/` — schema, libsql client, exercise seed data
 - `src/lib/server/stats.ts` / `mutations.ts` — all DB queries and writes
+- `src/lib/server/db/migrate.ts` — upgrades existing databases; runs automatically on the
+  first request after a deploy, and from `npm run db:setup`
 - `src/lib/rotation.ts` — Day A → B → C rotation logic (derived from last session)
-- `src/routes/` — `/` dashboard, `/log` session logging, `/history` past
-  sessions, `/progress` charts
+- `src/routes/` — `/` dashboard, `/log` session logging, `/plan` day and
+  exercise editor, `/history` past sessions, `/progress` charts
 - `scripts/setup-db.ts` — creates tables and seeds exercises (`npm run db:setup`)
 
 ## Other commands

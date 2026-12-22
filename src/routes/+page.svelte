@@ -2,7 +2,6 @@
 	import { enhance } from '$app/forms';
 	import Chart from '$lib/components/Chart.svelte';
 	import { chartColors } from '$lib/chart-theme';
-	import { DAY_LABELS } from '$lib/rotation';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -55,7 +54,7 @@
 <div class="grid">
 	<section class="card next-up">
 		<span class="badge badge-{data.upcoming.toLowerCase()}">Next Up</span>
-		<h2>{DAY_LABELS[data.upcoming]}</h2>
+		<h2>Day {data.upcoming} — {data.upcomingLabel}</h2>
 		{#if data.lastSession}
 			<p class="muted">
 				Last session: Day {data.lastSession.day_type} on {fmtDate(data.lastSession.performed_at)}

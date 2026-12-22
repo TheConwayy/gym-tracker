@@ -147,8 +147,9 @@ a {
 	color: var(--color-text-muted);
 }
 
-.field input,
-.field select {
+.field input:not([type='checkbox']),
+.field select,
+.field textarea {
 	background: var(--color-bg);
 	border: 1px solid var(--color-border);
 	border-radius: 8px;
@@ -177,4 +178,14 @@ a {
 .badge-c {
 	background: color-mix(in srgb, var(--color-accent-c) 18%, transparent);
 	color: var(--color-accent-c);
+}
+
+.btn-small {
+	padding: 0.45rem 0.85rem;
+	font-size: 0.85rem;
+	text-decoration: none;
+}
+
+.btn-danger {
+	color: var(--color-danger);
 }

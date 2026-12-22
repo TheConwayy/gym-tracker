@@ -9,6 +9,7 @@
 	const navItems = [
 		{ href: '/', label: 'Dashboard', icon: 'home' },
 		{ href: '/log', label: 'Log', icon: 'plus' },
+		{ href: '/plan', label: 'Plan', icon: 'list' },
 		{ href: '/history', label: 'History', icon: 'clock' },
 		{ href: '/progress', label: 'Progress', icon: 'chart' }
 	] as const;
