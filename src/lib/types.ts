@@ -3,15 +3,19 @@ export type DayType = 'A' | 'B' | 'C';
 export type Exercise = {
 	id: number;
 	name: string;
-	day_type: DayType | null;
-	order_index: number;
 	sets: number;
 	rep_min: number;
 	rep_max: number;
 	rep_unit: 'reps' | 'sec';
 	form_cue: string | null;
 	notes: string | null;
+	/** Custom demo link; when empty the app falls back to a video search. */
+	demo_url: string | null;
+	/** Days this exercise is currently planned on (empty = library only). */
+	days: DayType[];
 };
+
+export type LastSet = Pick<LoggedSet, 'set_number' | 'weight_lbs' | 'reps'>;
 
 export type Session = {
 	id: number;

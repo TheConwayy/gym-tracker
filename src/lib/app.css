@@ -1,63 +1,25 @@
 :root {
-	--color-bg: #f5f6f8;
-	--color-surface: #ffffff;
-	--color-border: #e2e5ea;
-	--color-text: #1a1d23;
-	--color-text-muted: #6b7280;
-	--color-primary: #2563eb;
-	--color-primary-text: #ffffff;
-	--color-accent-a: #2563eb;
-	--color-accent-b: #d97706;
-	--color-accent-c: #059669;
-	--color-danger: #dc2626;
-	--nav-height: 64px;
-	--radius: 12px;
-	--shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--color-bg: #14161a;
-		--color-surface: #1e2126;
-		--color-border: #2c3038;
-		--color-text: #eef0f3;
-		--color-text-muted: #9aa1ac;
-		--color-primary: #4f8bfb;
-		--color-primary-text: #0b1220;
-		--color-accent-a: #4f8bfb;
-		--color-accent-b: #f0a63a;
-		--color-accent-c: #34d399;
-		--color-danger: #f87171;
-		--shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3);
-	}
-}
-
-:root[data-theme='dark'] {
-	--color-bg: #14161a;
-	--color-surface: #1e2126;
-	--color-border: #2c3038;
-	--color-text: #eef0f3;
-	--color-text-muted: #9aa1ac;
-	--color-primary: #4f8bfb;
-	--color-primary-text: #0b1220;
-	--color-accent-a: #4f8bfb;
-	--color-accent-b: #f0a63a;
-	--color-accent-c: #34d399;
-	--color-danger: #f87171;
-}
-
-:root[data-theme='light'] {
-	--color-bg: #f5f6f8;
-	--color-surface: #ffffff;
-	--color-border: #e2e5ea;
-	--color-text: #1a1d23;
-	--color-text-muted: #6b7280;
-	--color-primary: #2563eb;
-	--color-primary-text: #ffffff;
-	--color-accent-a: #2563eb;
-	--color-accent-b: #d97706;
-	--color-accent-c: #059669;
-	--color-danger: #dc2626;
+	color-scheme: dark;
+	--color-bg: #0b0b0c;
+	--color-surface: #141416;
+	--color-raised: #1b1b1e;
+	--color-input: #0f0f11;
+	--color-border: #2a2a2f;
+	--color-border-strong: #3a3a41;
+	--color-text: #f2f0ec;
+	--color-text-muted: #9a978f;
+	--color-primary: #ffc21a;
+	--color-primary-text: #140e00;
+	/* Day colors follow competition plates: 20 kg blue, 25 kg red, 10 kg green. */
+	--color-accent-a: #4d9dff;
+	--color-accent-b: #ff6159;
+	--color-accent-c: #3ecf8e;
+	--color-danger: #ff4d5e;
+	--font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+	--font-body: 'Barlow', system-ui, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+	--nav-height: calc(60px + env(safe-area-inset-bottom));
+	--radius: 10px;
 }
 
 * {
@@ -70,12 +32,9 @@ body {
 	padding: 0;
 	background: var(--color-bg);
 	color: var(--color-text);
-	font-family:
-		system-ui,
-		-apple-system,
-		'Segoe UI',
-		Roboto,
-		sans-serif;
+	font-family: var(--font-body);
+	line-height: 1.45;
+	-webkit-font-smoothing: antialiased;
 	-webkit-tap-highlight-color: transparent;
 }
 
@@ -83,7 +42,20 @@ h1,
 h2,
 h3 {
 	margin: 0 0 0.5rem 0;
-	line-height: 1.2;
+	font-family: var(--font-display);
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
+	line-height: 1.1;
+}
+
+h1 {
+	font-size: 2.1rem;
+	font-weight: 800;
+}
+
+h2 {
+	font-size: 1.35rem;
+	font-weight: 700;
 }
 
 p {
@@ -92,9 +64,28 @@ p {
 
 button,
 input,
-select {
+select,
+textarea {
 	font: inherit;
 	color: inherit;
+}
+
+input[type='number'] {
+	font-family: var(--font-mono);
+}
+
+input[type='checkbox'] {
+	accent-color: var(--color-primary);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 1px;
 }
 
 a {
@@ -105,7 +96,6 @@ a {
 	background: var(--color-surface);
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius);
-	box-shadow: var(--shadow);
 	padding: 1rem;
 }
 
@@ -116,23 +106,32 @@ a {
 	gap: 0.4rem;
 	background: var(--color-primary);
 	color: var(--color-primary-text);
-	border: none;
-	border-radius: 999px;
-	padding: 0.7rem 1.25rem;
-	font-weight: 600;
-	font-size: 0.95rem;
+	border: 1px solid var(--color-primary);
+	border-radius: 8px;
+	padding: 0.65rem 1.25rem;
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: 1rem;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	text-decoration: none;
 	cursor: pointer;
 	touch-action: manipulation;
 }
 
 .btn:active {
-	opacity: 0.85;
+	transform: translateY(1px);
+}
+
+.btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
 }
 
 .btn-secondary {
-	background: transparent;
-	color: var(--color-primary);
-	border: 1px solid var(--color-border);
+	background: var(--color-raised);
+	color: var(--color-text);
+	border-color: var(--color-border-strong);
 }
 
 .field {
@@ -147,10 +146,11 @@ a {
 	color: var(--color-text-muted);
 }
 
-.field input,
-.field select {
-	background: var(--color-bg);
-	border: 1px solid var(--color-border);
+.field input:not([type='checkbox']),
+.field select,
+.field textarea {
+	background: var(--color-input);
+	border: 1px solid var(--color-border-strong);
 	border-radius: 8px;
 	padding: 0.6rem 0.7rem;
 	font-size: 1rem;
@@ -160,8 +160,11 @@ a {
 	display: inline-block;
 	padding: 0.2rem 0.6rem;
 	border-radius: 999px;
-	font-size: 0.75rem;
-	font-weight: 600;
+	font-family: var(--font-display);
+	font-size: 0.8rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
 }
 
 .badge-a {
@@ -177,4 +180,20 @@ a {
 .badge-c {
 	background: color-mix(in srgb, var(--color-accent-c) 18%, transparent);
 	color: var(--color-accent-c);
+}
+
+.btn-small {
+	padding: 0.45rem 0.85rem;
+	font-size: 0.88rem;
+}
+
+.btn-danger {
+	background: transparent;
+	color: var(--color-danger);
+	border-color: #5a2228;
+}
+
+.btn-quiet {
+	background: transparent;
+	color: var(--color-text-muted);
 }
