@@ -13,7 +13,7 @@
 </script>
 
 <svelte:head>
-	<title>History — Gym Tracker</title>
+	<title>History — Iron</title>
 </svelte:head>
 
 <h1>History</h1>

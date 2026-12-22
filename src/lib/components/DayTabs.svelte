@@ -29,27 +29,30 @@
 		flex: 1;
 		text-align: center;
 		padding: 0.6rem;
-		border-radius: 999px;
+		border-radius: 8px;
 		text-decoration: none;
-		font-weight: 600;
-		font-size: 0.9rem;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 1rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
 		border: 1px solid var(--color-border);
 		color: var(--color-text-muted);
 	}
 
 	.day-tab.active.badge-a {
 		background: var(--color-accent-a);
-		color: white;
+		color: var(--color-bg);
 		border-color: var(--color-accent-a);
 	}
 	.day-tab.active.badge-b {
 		background: var(--color-accent-b);
-		color: white;
+		color: var(--color-bg);
 		border-color: var(--color-accent-b);
 	}
 	.day-tab.active.badge-c {
 		background: var(--color-accent-c);
-		color: white;
+		color: var(--color-bg);
 		border-color: var(--color-accent-c);
 	}
 </style>

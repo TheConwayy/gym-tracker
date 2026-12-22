@@ -2,6 +2,7 @@
 	import { onMount } from 'svelte';
 	import { enhance } from '$app/forms';
 	import DemoLink from '$lib/components/DemoLink.svelte';
+	import { localDate } from '$lib/dates';
 	import { targetText } from '$lib/exercise';
 	import type { DayType, Exercise, LastSet } from '$lib/types';
 
@@ -18,21 +19,18 @@
 		dayType,
 		plannedIds,
 		library,
-		today,
 		error
 	}: {
 		dayType: DayType;
 		plannedIds: number[];
 		library: LogExercise[];
-		today: string;
 		error?: string;
 	} = $props();
 
 	// The parent remounts this component per day, so starting from the initial props is intended.
 	// svelte-ignore state_referenced_locally
 	let itemIds = $state([...plannedIds]);
-	// svelte-ignore state_referenced_locally
-	let date = $state(today);
+	let date = $state(localDate());
 	let values = $state<Record<string, number | null>>({});
 	let notes = $state('');
 	/** Exercises created during this workout, which the loaded library doesn't contain yet. */
@@ -69,7 +67,24 @@
 			// Storage unavailable or unreadable: start fresh.
 		}
 		draftReady = true;
+
+		// A home-screen app can stay open for days: move an untouched form on to the current date.
+		const loadedDate = localDate();
+		const onVisible = () => {
+			if (document.visibilityState !== 'visible' || hasEntries() || date !== loadedDate) return;
+			date = localDate();
+		};
+		document.addEventListener('visibilitychange', onVisible);
+		return () => document.removeEventListener('visibilitychange', onVisible);
 	});
+
+	function hasEntries() {
+		return (
+			notes !== '' ||
+			Object.values(values).some((v) => v != null) ||
+			itemIds.join() !== plannedIds.join()
+		);
+	}
 
 	$effect(() => {
 		if (!draftReady) return;
@@ -81,12 +96,8 @@
 			date
 		};
 		if (submitted) return;
-		const changed =
-			notes !== '' ||
-			Object.values(draft.values).some((v) => v != null) ||
-			draft.itemIds.join() !== plannedIds.join();
 		try {
-			if (changed) localStorage.setItem(draftKey, JSON.stringify(draft));
+			if (hasEntries()) localStorage.setItem(draftKey, JSON.stringify(draft));
 			else localStorage.removeItem(draftKey);
 		} catch {
 			// Logging still works without a draft.
@@ -98,7 +109,7 @@
 		itemIds = [...plannedIds];
 		values = {};
 		notes = '';
-		date = today;
+		date = localDate();
 		removed = null;
 		restored = false;
 	}
@@ -161,7 +172,8 @@
 	use:enhance={() => {
 		saving = true;
 		return async ({ result, update }) => {
-			if (result.type === 'redirect') {
+			// A redirect to /unlock means nothing was saved, so keep the draft then.
+			if (result.type === 'redirect' && result.location.startsWith('/history/')) {
 				submitted = true;
 				try {
 					localStorage.removeItem(draftKey);
@@ -196,7 +208,7 @@
 				<DemoLink {exercise} />
 				<button
 					type="button"
-					class="btn btn-secondary btn-small btn-danger"
+					class="btn btn-secondary btn-small btn-quiet"
 					aria-label="Remove {exercise.name} from this workout"
 					onclick={() => remove(exercise.id)}>Remove</button
 				>
@@ -272,7 +284,8 @@
 			createError = '';
 			return ({ result }) => {
 				// Handled here rather than with update(), so the workout in progress isn't reloaded.
-				if (result.type === 'success' && result.data?.created) {
+				if (result.type === 'redirect') location.assign(result.location);
+				else if (result.type === 'success' && result.data?.created) {
 					const exercise = result.data.created as LogExercise;
 					created.push(exercise);
 					add(exercise.id);
@@ -355,7 +368,7 @@
 	}
 
 	h2 {
-		font-size: 1.05rem;
+		font-size: 1.25rem;
 		overflow-wrap: anywhere;
 	}
 
@@ -469,8 +482,8 @@
 	}
 
 	.set-row input {
-		background: var(--color-bg);
-		border: 1px solid var(--color-border);
+		background: var(--color-input);
+		border: 1px solid var(--color-border-strong);
 		border-radius: 8px;
 		padding: 0.6rem;
 		font-size: 1rem;
@@ -479,8 +492,8 @@
 	}
 
 	textarea {
-		background: var(--color-bg);
-		border: 1px solid var(--color-border);
+		background: var(--color-input);
+		border: 1px solid var(--color-border-strong);
 		border-radius: 8px;
 		padding: 0.6rem;
 		font-size: 1rem;

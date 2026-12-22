@@ -1,4 +1,4 @@
-# Gym Tracker
+# Iron
 
 A personal workout tracker built around a 3-day rotating split (Day A → B → C).
 Edit what's on each day from the **Plan** page — no code changes needed. Log sets/reps/weight per
@@ -17,6 +17,8 @@ Dependencies are already installed. Local dev uses a real local SQLite file
 npm run db:setup   # creates local.db and seeds the 18 plan exercises (idempotent)
 npm run dev        # start the dev server
 ```
+
+Local dev has no lock screen unless you set `APP_PASSCODE` in `.env`.
 
 Visit the printed local URL (defaults to http://localhost:5173).
 
@@ -52,6 +54,8 @@ different connection URL via environment variables.
      directory (`build`) for `@sveltejs/adapter-netlify`.
    - In Site configuration → Environment variables, add `TURSO_DATABASE_URL` and
      `TURSO_AUTH_TOKEN` with the same values from step 1.
+   - Add `APP_PASSCODE` too: any passphrase you pick, asked for once per device. Without
+     it the deployed site stays locked. Changing it signs every device out.
    - Trigger a deploy.
 
 Copy `.env.example` to `.env` if you want your local dev environment to also
@@ -64,6 +68,7 @@ production-like data).
 - `src/lib/server/stats.ts` / `mutations.ts` — all DB queries and writes
 - `src/lib/server/db/migrate.ts` — upgrades existing databases; runs automatically on the
   first request after a deploy, and from `npm run db:setup`
+- `src/lib/server/auth.ts` / `src/hooks.server.ts` — passcode lock
 - `src/lib/rotation.ts` — Day A → B → C rotation logic (derived from last session)
 - `src/routes/` — `/` dashboard, `/log` session logging, `/plan` day and
   exercise editor, `/history` past sessions, `/progress` charts

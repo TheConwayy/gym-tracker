@@ -26,12 +26,12 @@
 				datasets: [
 					{
 						data: data.bodyWeight.map((w) => w.weight_lbs),
-						borderColor: c.blue,
-						backgroundColor: c.blue + '1a',
+						borderColor: c.accent,
+						backgroundColor: c.accent + '1a',
 						fill: true,
 						borderWidth: 2,
 						pointRadius: 3,
-						pointBackgroundColor: c.blue,
+						pointBackgroundColor: c.accent,
 						tension: 0.25
 					}
 				]
@@ -80,12 +80,12 @@
 				datasets: [
 					{
 						data: data.exerciseHistory.map((h) => h.top_weight),
-						borderColor: c.blue,
-						backgroundColor: c.blue + '1a',
+						borderColor: c.accent,
+						backgroundColor: c.accent + '1a',
 						fill: true,
 						borderWidth: 2,
 						pointRadius: 3,
-						pointBackgroundColor: c.blue,
+						pointBackgroundColor: c.accent,
 						tension: 0.25
 					}
 				]
@@ -109,7 +109,7 @@
 				datasets: [
 					{
 						data: data.weeklyCounts.map((w) => w.count),
-						backgroundColor: c.blue,
+						backgroundColor: c.accent,
 						borderRadius: 4,
 						maxBarThickness: 28
 					}
@@ -136,7 +136,7 @@
 </script>
 
 <svelte:head>
-	<title>Progress — Gym Tracker</title>
+	<title>Progress — Iron</title>
 </svelte:head>
 
 <h1>Progress</h1>
@@ -211,13 +211,13 @@
 	}
 
 	.chart-card h2 {
-		font-size: 1.05rem;
+		font-size: 1.25rem;
 	}
 
 	.exercise-picker select {
 		width: 100%;
-		background: var(--color-bg);
-		border: 1px solid var(--color-border);
+		background: var(--color-input);
+		border: 1px solid var(--color-border-strong);
 		border-radius: 8px;
 		padding: 0.6rem;
 		font-size: 1rem;

@@ -8,12 +8,12 @@ export async function getLastSession(): Promise<Session | null> {
 	return (rows[0] as unknown as Session) ?? null;
 }
 
-export async function countSessionsSince(isoDate: string): Promise<number> {
+export async function getSessionDatesSince(isoDate: string): Promise<string[]> {
 	const { rows } = await db.execute({
-		sql: 'SELECT COUNT(*) AS count FROM sessions WHERE performed_at >= ?',
+		sql: 'SELECT performed_at FROM sessions WHERE performed_at >= ?',
 		args: [isoDate]
 	});
-	return Number(rows[0].count);
+	return rows.map((r) => String(r.performed_at));
 }
 
 /** Every exercise in the library, planned ones first (in day order), then the rest by name. */

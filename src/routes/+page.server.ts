@@ -1,9 +1,9 @@
 import type { PageServerLoad, Actions } from './$types';
 import { fail } from '@sveltejs/kit';
 import {
-	countSessionsSince,
 	getBodyWeightSeries,
 	getDayLabels,
+	getSessionDatesSince,
 	getLastSession,
 	getLatestBodyWeight
 } from '$lib/server/stats';
@@ -14,11 +14,12 @@ export const load: PageServerLoad = async () => {
 	const lastSession = await getLastSession();
 	const upcoming = nextDay(lastSession?.day_type ?? null);
 
-	const sevenDaysAgo = new Date();
-	sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+	// The server runs in UTC, so send a little extra and let the page count by local date.
+	const since = new Date();
+	since.setDate(since.getDate() - 9);
 
-	const [sessionsThisWeek, latestWeight, weightSeries, dayLabels] = await Promise.all([
-		countSessionsSince(sevenDaysAgo.toISOString().slice(0, 10)),
+	const [recentSessionDates, latestWeight, weightSeries, dayLabels] = await Promise.all([
+		getSessionDatesSince(since.toISOString().slice(0, 10)),
 		getLatestBodyWeight(),
 		getBodyWeightSeries(),
 		getDayLabels()
@@ -28,7 +29,7 @@ export const load: PageServerLoad = async () => {
 		upcoming,
 		upcomingLabel: dayLabels[upcoming],
 		lastSession,
-		sessionsThisWeek,
+		recentSessionDates,
 		latestWeight,
 		recentWeights: weightSeries.slice(-14)
 	};

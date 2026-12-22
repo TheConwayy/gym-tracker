@@ -34,8 +34,7 @@ export const load: PageServerLoad = async ({ url }) => {
 		dayType,
 		label: labels[dayType],
 		plannedIds,
-		library: exercises.map((e) => ({ ...e, lastSets: lastSets.get(e.id) ?? [] })),
-		today: new Date().toISOString().slice(0, 10)
+		library: exercises.map((e) => ({ ...e, lastSets: lastSets.get(e.id) ?? [] }))
 	};
 };
 

@@ -1,7 +1,14 @@
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
+	import '@fontsource/barlow/latin-400.css';
+	import '@fontsource/barlow/latin-500.css';
+	import '@fontsource/barlow/latin-600.css';
+	import '@fontsource/barlow-condensed/latin-700.css';
+	import '@fontsource/barlow-condensed/latin-800.css';
+	import '@fontsource/jetbrains-mono/latin-500.css';
+	import '@fontsource/jetbrains-mono/latin-700.css';
 	import '$lib/app.css';
 	import { page } from '$app/state';
+	import Brand from '$lib/components/Brand.svelte';
 	import NavIcon from '$lib/components/NavIcon.svelte';
 
 	let { children } = $props();
@@ -20,52 +27,67 @@
 	}
 </script>
 
-<svelte:head>
-	<link rel="icon" href={favicon} />
-	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-</svelte:head>
+{#if page.route.id === '/unlock'}
+	{@render children()}
+{:else}
+	<header>
+		<a href="/" class="home" aria-label="Iron, dashboard"><Brand /></a>
+		<nav class="top-nav">
+			{#each navItems as item (item.href)}
+				<a href={item.href} class:active={isActive(item.href)}>{item.label}</a>
+			{/each}
+		</nav>
+	</header>
 
-<div class="app-shell">
-	<nav class="side-nav">
-		<div class="brand">🏋️ Gym Tracker</div>
-		{#each navItems as item (item.href)}
-			<a href={item.href} class="nav-link" class:active={isActive(item.href)}>
-				<NavIcon name={item.icon} />
-				<span>{item.label}</span>
-			</a>
-		{/each}
-	</nav>
-
-	<main class="content">
+	<main>
 		{@render children()}
 	</main>
 
 	<nav class="bottom-nav">
 		{#each navItems as item (item.href)}
-			<a href={item.href} class="bottom-link" class:active={isActive(item.href)}>
+			<a href={item.href} class:active={isActive(item.href)}>
 				<NavIcon name={item.icon} />
 				<span>{item.label}</span>
 			</a>
 		{/each}
 	</nav>
-</div>
+{/if}
 
 <style>
-	.app-shell {
+	header {
+		position: sticky;
+		top: 0;
+		z-index: 10;
 		display: flex;
-		min-height: 100vh;
+		align-items: center;
+		gap: 1.5rem;
+		padding: 0.75rem 1rem;
+		padding-top: max(0.75rem, env(safe-area-inset-top));
+		background: rgba(11, 11, 12, 0.88);
+		backdrop-filter: blur(10px);
+		border-bottom: 1px solid var(--color-border);
 	}
 
-	.content {
-		flex: 1;
-		min-width: 0;
-		padding: 1rem 1rem calc(var(--nav-height) + 1.5rem) 1rem;
-		max-width: 720px;
+	.home {
+		text-decoration: none;
+	}
+
+	main {
+		max-width: 900px;
 		margin: 0 auto;
-		width: 100%;
+		padding: 1rem 1rem calc(var(--nav-height) + 1.5rem);
 	}
 
-	.side-nav {
+	nav a {
+		font-family: var(--font-display);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		text-decoration: none;
+		color: var(--color-text-muted);
+	}
+
+	.top-nav {
 		display: none;
 	}
 
@@ -75,74 +97,56 @@
 		left: 0;
 		right: 0;
 		height: var(--nav-height);
+		padding-bottom: env(safe-area-inset-bottom);
 		display: flex;
 		background: var(--color-surface);
 		border-top: 1px solid var(--color-border);
-		padding-bottom: env(safe-area-inset-bottom);
 		z-index: 10;
 	}
 
-	.bottom-link {
+	.bottom-nav a {
 		flex: 1;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
 		gap: 0.15rem;
-		font-size: 0.7rem;
-		text-decoration: none;
-		color: var(--color-text-muted);
+		font-size: 0.75rem;
 	}
 
-	.bottom-link.active {
+	.bottom-nav a.active {
 		color: var(--color-primary);
 	}
 
 	@media (min-width: 720px) {
-		.content {
-			padding: 2rem 2rem 2rem 2rem;
-			max-width: 900px;
+		header {
+			padding-inline: 1.5rem;
+		}
+
+		main {
+			padding: 1.5rem 1.5rem 3rem;
+		}
+
+		.top-nav {
+			display: flex;
+			gap: 0.25rem;
+		}
+
+		.top-nav a {
+			padding: 0.4rem 0.6rem;
+		}
+
+		.top-nav a:hover {
+			color: var(--color-text);
+		}
+
+		.top-nav a.active {
+			color: var(--color-text);
+			box-shadow: inset 0 -2px 0 var(--color-primary);
 		}
 
 		.bottom-nav {
 			display: none;
-		}
-
-		.side-nav {
-			display: flex;
-			flex-direction: column;
-			width: 220px;
-			flex-shrink: 0;
-			background: var(--color-surface);
-			border-right: 1px solid var(--color-border);
-			padding: 1.5rem 1rem;
-			gap: 0.25rem;
-			position: sticky;
-			top: 0;
-			height: 100vh;
-		}
-
-		.brand {
-			font-weight: 700;
-			font-size: 1.1rem;
-			margin-bottom: 1.5rem;
-			padding: 0 0.5rem;
-		}
-
-		.nav-link {
-			display: flex;
-			align-items: center;
-			gap: 0.6rem;
-			padding: 0.6rem 0.5rem;
-			border-radius: 8px;
-			text-decoration: none;
-			color: var(--color-text-muted);
-			font-size: 0.95rem;
-		}
-
-		.nav-link.active {
-			background: color-mix(in srgb, var(--color-primary) 12%, transparent);
-			color: var(--color-primary);
 		}
 	}
 </style>

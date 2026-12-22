@@ -1,19 +1,13 @@
-export function isDarkMode(): boolean {
-	return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
-}
-
+/** Canvas can't read CSS variables, so these mirror the values in app.css. */
 export function chartColors() {
-	const dark = isDarkMode();
 	return {
-		blue: dark ? '#3987e5' : '#2a78d6',
-		green: '#008300',
-		violet: dark ? '#9085e9' : '#4a3aa7',
-		red: dark ? '#e66767' : '#e34948',
-		orange: dark ? '#d95926' : '#eb6834',
-		grid: dark ? '#2c2c2a' : '#e1e0d9',
-		muted: '#898781',
-		text: dark ? '#ffffff' : '#0b0b0b'
+		accent: '#ffc21a',
+		dayA: '#4d9dff',
+		dayB: '#ff6159',
+		dayC: '#3ecf8e',
+		grid: '#2a2a2f',
+		muted: '#9a978f'
 	};
 }
 
-export const dayColors = { A: 'blue', B: 'violet', C: 'green' } as const;
+export const dayColors = { A: 'dayA', B: 'dayB', C: 'dayC' } as const;

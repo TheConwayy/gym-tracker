@@ -14,7 +14,7 @@
 </script>
 
 <svelte:head>
-	<title>Plan — Gym Tracker</title>
+	<title>Plan — Iron</title>
 </svelte:head>
 
 <h1>Plan</h1>
@@ -72,7 +72,7 @@
 						<input type="hidden" name="day" value={data.day} />
 						<input type="hidden" name="exercise_id" value={exercise.id} />
 						<button
-							class="btn btn-secondary btn-small btn-danger"
+							class="btn btn-secondary btn-small btn-quiet"
 							aria-label="Remove {exercise.name} from Day {data.day}">Remove</button
 						>
 					</form>
@@ -133,7 +133,7 @@
 	}
 
 	h2 {
-		font-size: 1.05rem;
+		font-size: 1.25rem;
 		overflow-wrap: anywhere;
 	}
 

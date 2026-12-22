@@ -14,7 +14,7 @@
 </script>
 
 <svelte:head>
-	<title>Session Detail — Gym Tracker</title>
+	<title>Session Detail — Iron</title>
 </svelte:head>
 
 <a href="/history" class="back-link">&larr; History</a>
@@ -79,17 +79,19 @@
 	}
 
 	h2 {
-		font-size: 1.05rem;
+		font-size: 1.25rem;
 	}
 
 	table {
 		width: 100%;
 		border-collapse: collapse;
+		font-family: var(--font-mono);
 		font-variant-numeric: tabular-nums;
 	}
 
 	th {
 		text-align: left;
+		font-family: var(--font-body);
 		font-size: 0.75rem;
 		color: var(--color-text-muted);
 		font-weight: 600;

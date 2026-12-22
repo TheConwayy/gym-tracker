@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>Log Workout — Gym Tracker</title>
+	<title>Log Workout — Iron</title>
 </svelte:head>
 
 <h1>Log Workout</h1>
@@ -20,7 +20,6 @@
 		dayType={data.dayType}
 		plannedIds={data.plannedIds}
 		library={data.library}
-		today={data.today}
 		error={form && 'error' in form ? form.error : undefined}
 	/>
 {/key}

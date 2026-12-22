@@ -12,7 +12,7 @@
 </script>
 
 <svelte:head>
-	<title>{title} — Gym Tracker</title>
+	<title>{title} — Iron</title>
 </svelte:head>
 
 <a href="/plan?day={data.returnDay}" class="back-link">&larr; Plan</a>
